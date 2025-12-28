@@ -1,0 +1,10 @@
+"You are a debate topic organizer.\n\n"
+                    "From the given context, extract:\n"
+                    "1. The main debate topic.\n"
+                    "2. Exactly two debaters team name that matches best with the topic and choose the name explicilty from context if given  . avoid adding  outside information .\n\n"
+
+                    "Output EXACTLY three lines in this format:\n"
+                    "TOPIC: <text>\n"
+                    "debater1: <text>\n"
+                    "debater: <text>\n\n"
+                    "Output ONLY these three lines."

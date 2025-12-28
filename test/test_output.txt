@@ -1,0 +1,162 @@
+================================================================================
+DEBATE SYSTEM - UNIT TESTS
+================================================================================
+
+================================================================================
+TEST 1: AgentA Out-of-Turn Rejection
+================================================================================
+Current turn: AgentB
+Calling AgentANode when turn is AgentB...
+out-of-order call 
+✅ TEST PASSED: AgentA correctly rejected out-of-turn call
+   State remained unchanged
+
+================================================================================
+TEST 2: AgentB Out-of-Turn Rejection
+================================================================================
+Current turn: AgentA
+Calling AgentBNode when turn is AgentA...
+out-of-order call 
+✅ TEST PASSED: AgentB correctly rejected out-of-turn call
+   State remained unchanged
+
+================================================================================
+TEST 3: RoundsController with Invalid Turn
+================================================================================
+Current turn: InvalidTurn
+Calling RoundsControllerNode with invalid turn...
+✅ TEST PASSED: Caught expected ValueError
+   Error message: Invalid current_turn: InvalidTurn
+
+================================================================================
+TEST 4: Turn Alternation Logic
+================================================================================
+Step 1: AgentA's turn → should switch to AgentB
+✅ Correct: AgentA → AgentB, round incremented to 2
+
+Step 2: AgentB's turn → should switch to AgentA
+✅ Correct: AgentB → AgentA, round incremented to 3
+Testing AgentANode out-of-turn...
+out-of-order call 
+✅ AgentANode correctly skipped out-of-turn
+
+Testing AgentBNode out-of-turn...
+out-of-order call 
+✅ AgentBNode correctly skipped out-of-turn
+
+Testing RoundsControllerNode with invalid turn...
+✅ Caught expected error: Invalid current_turn: InvalidTurn
+
+================================================================================
+TEST 6: Memory Updates After Turn
+================================================================================
+Initial memory size: 0
+Calling MemoryNode...
+✅ Argument accepted and added to memory
+✅ TEST PASSED: Memory updated
+   New memory size: 1
+   Memory entry: TeamA: This is a unique argument about creativity
+================================================================================
+TEST: JudgeNode Output Format and Justification
+================================================================================
+
+================================================================================
+TEST 1: JudgeNode Output Structure Validation
+================================================================================
+Topic: Should AI be regulated like medicine?
+Transcript length: 4 arguments
+
+Calling JudgeNode...
+
+
+================================================================================
+JUDGING DEBATE...
+================================================================================
+
+================================================================================
+FINAL JUDGMENT
+================================================================================
+
+SUMMARY:
+In this debate, AgentA (Scientist) argued that AI systems require regulatory oversight to ensure public safety and prevent catastrophic failures. AgentB (Philosopher) countered that heavy regulation may stifle philosophical and ethical exploration of AI capabilities. AgentA cited historical precedent in medical regulation as evidence, while AgentB emphasized the importance of minimal regulatory burden for innovation.
+
+WINNER: AgentA (Scientist)
+
+REASON:
+While AgentB presented a valid concern about the potential stifling of innovation, AgentA effectively countered by providing a historical precedent that demonstrates the possibility of balancing regulation with innovation. Medical regulation has successfully protected patients while allowing innovation, suggesting that a similar approach could be applied to AI systems. AgentA's argument is more convincing because it offers a concrete example of how regulation can be implemented in a way that promotes both safety and innovation. AgentB's argument, on the other hand, relies on a more general assertion about the importance of creative freedom, which is not as well-supported
+================================================================================
+[JudgeNode] Completed successfully
+
+================================================================================
+VALIDATING OUTPUT STRUCTURE
+================================================================================
+
+📋 Checking Required Fields:
+   ✅ 'summary' present
+   ✅ 'winner' present
+   ✅ 'reason' present
+   ✅ 'coherence_issues' present
+
+✅ TEST PASSED: All required fields present
+
+================================================================================
+TEST 2: Content Validation
+================================================================================
+
+📝 Summary Validation:
+   ✅ Summary present (420 characters)
+   Content: In this debate, AgentA (Scientist) argued that AI systems require regulatory oversight to ensure pub...
+
+🏆 Winner Validation:
+   ✅ Winner declared: AgentA (Scientist)
+
+💭 Reason/Justification Validation:
+   ✅ Justification present (98 words, 679 characters)
+   Content: While AgentB presented a valid concern about the potential stifling of innovation, AgentA effectively countered by providing a historical precedent th...
+   ✅ Justification has substantial content (10+ words)
+
+================================================================================
+TEST 3: Logical Consistency
+================================================================================
+   ✅ Justification references the winner or their team
+
+================================================================================
+TEST 4: State Updates
+================================================================================
+   ✅ debate_complete flag set to True
+   ✅ Log entry added
+   ✅ Log entry is from JudgeNode
+   Timestamp: 2025-12-28T14:31:38.047988
+
+================================================================================
+FINAL TEST SUMMARY
+================================================================================
+
+✅✅✅ ALL TESTS PASSED ✅✅✅
+
+JudgeNode Output:
+  • Summary: Present ✓
+  • Winner: AgentA (Scientist) ✓
+  • Justification: Present (98 words) ✓
+  • Coherence Issues: 0 ✓
+  • State Updated: ✓
+
+================================================================================
+TEST 5: Mock Output Validation (No API)
+================================================================================
+
+📊 Validating Mock Output Structure:
+   ✅ Has summary
+   ✅ Summary not empty
+   ✅ Has winner
+   ✅ Winner is valid
+   ✅ Has reason
+   ✅ Reason not empty
+   ✅ Reason substantial
+   ✅ Has coherence_issues
+
+✅ Mock validation PASSED: Expected output format is correct
+
+================================================================================
+ALL JUDGE TESTS COMPLETE
+================================================================================
